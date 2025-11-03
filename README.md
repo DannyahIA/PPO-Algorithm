@@ -1,74 +1,74 @@
-# PPO para BipedalWalker - Treinamento Otimizado
+# PPO for BipedalWalker - Optimized Training
 
-Este projeto implementa um agente PPO (Proximal Policy Optimization) altamente otimizado para o ambiente BipedalWalker do Gymnasium, com reward shaping avançado para comportamento humanóide e sistemas robustos de salvamento automático.
+This project implements a highly optimized PPO (Proximal Policy Optimization) agent for the Gymnasium BipedalWalker environment, with advanced reward shaping for humanoid-like behavior and robust automatic checkpointing.
 
-## 🚀 Características Principais
+## 🚀 Key Features
 
-### 🤖 Reward Shaping Avançado
-- **Movimento Forward**: Incentiva progressão eficiente
-- **Postura Ereta**: Mantém o agente em pé com recompensas exponenciais
-- **Detecção de Passos**: Reconhece e recompensa passos alternados
-- **Coordenação de Pernas**: Promove movimento natural entre pernas
-- **Eficiência Energética**: Penaliza uso excessivo de energia
-- **Prevenção de Deslizamento**: Detecta e penaliza comportamentos inadequados
+### 🤖 Advanced Reward Shaping
+- **Forward Movement**: Encourages efficient forward progress
+- **Upright Posture**: Keeps the agent standing with exponential rewards
+- **Step Detection**: Recognizes and rewards alternating steps
+- **Leg Coordination**: Promotes natural leg-to-leg motion
+- **Energy Efficiency**: Penalizes excessive energy use
+- **Slip Prevention**: Detects and penalizes improper behaviors
 
-### 🔧 Funcionalidades Técnicas
-- **Salvamento Automático**: Backup regular durante treinamento
-- **Recuperação de Estado**: Retoma treinamento de onde parou
-- **Normalização de Ambiente**: VecNormalize para estabilidade
-- **Logs TensorBoard**: Monitoramento em tempo real
-- **Suporte GPU/CPU**: Otimizado para diferentes hardware
+### 🔧 Technical Features
+- **Automatic Checkpointing**: Regular backups during training
+- **State Recovery**: Resume training from the last saved state
+- **Environment Normalization**: VecNormalize for stability
+- **TensorBoard Logs**: Real-time monitoring
+- **GPU/CPU Support**: Optimized for different hardware
 
-## 📦 Instalação
+## 📦 Installation
 
-### 1. Método Automático (Recomendado)
+### 1. Automatic Method (Recommended)
 
 ```bash
-# Clone ou navegue até o diretório
+# Clone or navigate to the directory
 cd "Proximal Policy Optimization (PPO)"
 
-# Execute o script de correção de dependências
+# Run the dependency fix script
 chmod +x fix_dependencies.sh
 ./fix_dependencies.sh
 ```
 
-### 2. Instalação Manual
+### 2. Manual Installation
 
 ```bash
-# Instalar dependências do sistema (Ubuntu/Debian)
+# Install system dependencies (Ubuntu/Debian)
 sudo apt update
 sudo apt install -y python3-dev build-essential swig cmake
 
-# Instalar dependências Python
+# Install Python dependencies
 pip3 install -r requirements.txt
 ```
 
-### 3. Verificação da Instalação
+### 3. Installation Check
 
 ```bash
 python3 -c "
 import gymnasium as gym
 import stable_baselines3
 import torch
-print('✅ Instalação bem-sucedida!')
+print('✅ Installation successful!')
 "
 ```
 
-## 🎮 Como Usar
+## 🎮 How to Use
 
-### Comandos Básicos
+### Basic Commands
 
 ```bash
-# Treinamento básico (recomendado para produção)
+# Basic training (recommended for production)
 python3 ppo_bipede.py --timesteps 500000
 
-# Treinamento com visualização (para debug/demonstração)
+# Training with rendering (for debug/demo)
 python3 ppo_bipede.py --visual --timesteps 50000
 
-# Treinar do zero com novos hiperparâmetros
+# Train from scratch with new hyperparameters
 python3 ppo_bipede.py --fresh_start --timesteps 100000
 
-# Treinamento com parâmetros customizados
+# Training with custom parameters
 python3 ppo_bipede.py \
     --timesteps 1000000 \
     --learning_rate 0.0003 \
@@ -77,148 +77,148 @@ python3 ppo_bipede.py \
     --outdir ./my_models
 ```
 
-### Principais Argumentos
+### Main Arguments
 
-| Argumento | Descrição | Padrão |
-|-----------|-----------|---------|
-| `--visual` | Ativa visualização em tempo real | False |
-| `--fresh_start` | Força criação de novo modelo (ignora modelo salvo) | False |
-| `--timesteps` | Número total de passos de treinamento | 500000 |
-| `--device` | Device de execução (auto/cpu/cuda) | auto (cpu) |
-| `--outdir` | Diretório para salvar modelos | models |
-| `--learning_rate` | Taxa de aprendizado do PPO | 3e-4 |
-| `--batch_size` | Tamanho do batch | 64 |
+| Argument | Description | Default |
+|----------|-------------|---------|
+| `--visual` | Enable real-time rendering | False |
+| `--fresh_start` | Force creation of a new model (ignore saved model) | False |
+| `--timesteps` | Total number of training steps | 500000 |
+| `--device` | Execution device (auto/cpu/cuda) | auto (cpu) |
+| `--outdir` | Directory to save models | models |
+| `--learning_rate` | PPO learning rate | 3e-4 |
+| `--batch_size` | Batch size | 64 |
 
-### Ajuste de Recompensas
+### Reward Tuning
 
 ```bash
-# Aumentar incentivo para movimento forward
+# Increase incentive for forward movement
 python3 ppo_bipede.py --w_fwd 6.0 --visual
 
-# Melhorar estabilidade postural
+# Improve postural stability
 python3 ppo_bipede.py --w_upright 8.0 --w_balance 3.0
 
-# Ajustar detecção de passos
+# Adjust step detection
 python3 ppo_bipede.py --r_step_base 1.0 --alternation_bonus 0.8
 ```
 
-## 📊 Monitoramento
+## 📊 Monitoring
 
 ### TensorBoard
 ```bash
-# Iniciar TensorBoard (em outro terminal)
+# Start TensorBoard (in another terminal)
 tensorboard --logdir ./models/logs
 
-# Acessar no navegador
+# Open in browser
 http://localhost:6006
 ```
 
-### Arquivos Gerados
-- `models/ppo_bipede.zip`: Modelo principal
-- `models/ppo_bipede_backup_*.zip`: Backups automáticos
-- `models/logs/`: Logs do TensorBoard
+### Generated Files
+- `models/ppo_bipede.zip`: Main model
+- `models/ppo_bipede_backup_*.zip`: Automatic backups
+- `models/logs/`: TensorBoard logs
 
-## ⚠️ Importante: Visualização vs Performance
+## ⚠️ Important: Rendering vs Performance
 
-### 🐌 Com `--visual`
-- **Uso**: Debug, demonstração, verificação de comportamento
-- **Performance**: ~10-50x mais lento
-- **Recomendação**: Apenas para testes curtos
+### 🐌 With `--visual`
+- **Use**: Debugging, demonstration, behavior checks
+- **Performance**: ~10-50x slower
+- **Recommendation**: Only for short tests
 
-### 🚀 Sem `--visual` 
-- **Uso**: Treinamento sério e produção
-- **Performance**: Máxima velocidade
-- **Recomendação**: Para timesteps > 100,000
+### 🚀 Without `--visual`
+- **Use**: Serious training and production
+- **Performance**: Maximum speed
+- **Recommendation**: For timesteps > 100,000
 
-## 🛠️ Resolução de Problemas
+## 🛠️ Troubleshooting
 
-### Erro: "NumPy 2.x incompatibility"
+### Error: "NumPy 2.x incompatibility"
 ```bash
 ./fix_dependencies.sh
 ```
 
-### Erro: "TensorBoard not found"
+### Error: "TensorBoard not found"
 ```bash
 pip3 install tensorboard
 ```
 
-### Erro: "Box2D not working"
+### Error: "Box2D not working"
 ```bash
 sudo apt install swig build-essential
 pip3 install box2d-py
 ```
 
-### Erro: "'float' object is not callable" (clip_range)
+### Error: "'float' object is not callable" (clip_range)
 ```bash
-# Use --fresh_start para criar novo modelo
+# Use --fresh_start to create a new model
 python3 ppo_bipede.py --fresh_start --timesteps 50000
 
-# Ou limpe modelos antigos
+# Or clean old models
 ./clean_models.sh
 ```
 
-### Warning: "GPU não é ideal para PPO+MLP"
+### Warning: "GPU is not ideal for PPO+MLP"
 ```bash
-# Use CPU para melhor performance
+# Use CPU for better performance
 python3 ppo_bipede.py --device cpu
 ```
 
-### Modelo antigo com hiperparâmetros diferentes
+### Old model with different hyperparameters
 ```bash
-# Opção 1: Use --fresh_start (mantém backups)
+# Option 1: Use --fresh_start (keeps backups)
 python3 ppo_bipede.py --fresh_start --learning_rate 0.001
 
-# Opção 2: Limpe modelos completamente
+# Option 2: Remove models completely
 ./clean_models.sh
 ```
 
-## 📈 Configurações Recomendadas
+## 📈 Recommended Settings
 
-### Para Teste Rápido (10-30 min)
+### For Quick Testing (10-30 min)
 ```bash
 python3 ppo_bipede.py --visual --timesteps 50000 --save_freq 10000
 ```
 
-### Para Treinamento Sério (2-6 horas)
+### For Serious Training (2-6 hours)
 ```bash
 python3 ppo_bipede.py --timesteps 1000000 --device cpu --batch_size 128
 ```
 
-### Para Análise de Comportamento
+### For Behavior Analysis
 ```bash
 python3 ppo_bipede.py --visual --timesteps 100000 --w_fwd 5.0 --w_upright 8.0
 ```
 
-## 🔧 Estrutura do Projeto
+## 🔧 Project Structure
 
 ```
-├── ppo_bipede.py           # Código principal
-├── requirements.txt        # Dependências Python
-├── fix_dependencies.sh     # Script de correção
-├── clean_models.sh         # Script de limpeza de modelos
-├── install.sh             # Script de instalação
-├── USAGE_EXAMPLES.md      # Exemplos detalhados
-├── README.md              # Este arquivo
-└── models/                # Modelos salvos e logs
+├── ppo_bipede.py           # Main code
+├── requirements.txt        # Python dependencies
+├── fix_dependencies.sh     # Dependency fix script
+├── clean_models.sh         # Model cleanup script
+├── install.sh              # Installation script
+├── USAGE_EXAMPLES.md       # Detailed examples
+├── README.md               # This file
+└── models/                 # Saved models and logs
     ├── ppo_bipede.zip
     ├── ppo_bipede_backup_*.zip
     └── logs/
 ```
 
-## 📚 Mais Informações
+## 📚 More Information
 
-- **Exemplos Detalhados**: `USAGE_EXAMPLES.md`
-- **Stable Baselines3**: [Documentação oficial](https://stable-baselines3.readthedocs.io/)
+- **Detailed Examples**: `USAGE_EXAMPLES.md`
+- **Stable Baselines3**: [Official documentation](https://stable-baselines3.readthedocs.io/)
 - **Gymnasium**: [BipedalWalker-v3](https://gymnasium.farama.org/environments/box2d/bipedal_walker/)
 
-## 🤝 Contribuição
+## 🤝 Contributing
 
-Sinta-se à vontade para:
-- Reportar bugs
-- Sugerir melhorias
-- Ajustar parâmetros de recompensa
-- Compartilhar resultados
+Feel free to:
+- Report bugs
+- Suggest improvements
+- Tweak reward parameters
+- Share results
 
 ---
 
-**🎯 Dica**: Comece sempre com `--visual --timesteps 50000` para verificar se tudo está funcionando, depois remova `--visual` para treinamento sério!
+**🎯 Tip**: Always start with `--visual --timesteps 50000` to verify everything is working, then remove `--visual` for serious training!
