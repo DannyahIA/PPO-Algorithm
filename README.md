@@ -21,18 +21,7 @@ This project implements a highly optimized PPO (Proximal Policy Optimization) ag
 
 ## 📦 Installation
 
-### 1. Automatic Method (Recommended)
-
-```bash
-# Clone or navigate to the directory
-cd "Proximal Policy Optimization (PPO)"
-
-# Run the dependency fix script
-chmod +x fix_dependencies.sh
-./fix_dependencies.sh
-```
-
-### 2. Manual Installation
+### 1. Manual Installation
 
 ```bash
 # Install system dependencies (Ubuntu/Debian)
@@ -43,7 +32,7 @@ sudo apt install -y python3-dev build-essential swig cmake
 pip3 install -r requirements.txt
 ```
 
-### 3. Installation Check
+### 2. Installation Check
 
 ```bash
 python3 -c "
@@ -132,11 +121,6 @@ http://localhost:6006
 
 ## 🛠️ Troubleshooting
 
-### Error: "NumPy 2.x incompatibility"
-```bash
-./fix_dependencies.sh
-```
-
 ### Error: "TensorBoard not found"
 ```bash
 pip3 install tensorboard
@@ -154,7 +138,6 @@ pip3 install box2d-py
 python3 ppo_bipede.py --fresh_start --timesteps 50000
 
 # Or clean old models
-./clean_models.sh
 ```
 
 ### Warning: "GPU is not ideal for PPO+MLP"
@@ -169,7 +152,6 @@ python3 ppo_bipede.py --device cpu
 python3 ppo_bipede.py --fresh_start --learning_rate 0.001
 
 # Option 2: Remove models completely
-./clean_models.sh
 ```
 
 ## 📈 Recommended Settings
@@ -194,10 +176,7 @@ python3 ppo_bipede.py --visual --timesteps 100000 --w_fwd 5.0 --w_upright 8.0
 ```
 ├── ppo_bipede.py           # Main code
 ├── requirements.txt        # Python dependencies
-├── fix_dependencies.sh     # Dependency fix script
-├── clean_models.sh         # Model cleanup script
 ├── install.sh              # Installation script
-├── USAGE_EXAMPLES.md       # Detailed examples
 ├── README.md               # This file
 └── models/                 # Saved models and logs
     ├── ppo_bipede.zip
@@ -207,7 +186,6 @@ python3 ppo_bipede.py --visual --timesteps 100000 --w_fwd 5.0 --w_upright 8.0
 
 ## 📚 More Information
 
-- **Detailed Examples**: `USAGE_EXAMPLES.md`
 - **Stable Baselines3**: [Official documentation](https://stable-baselines3.readthedocs.io/)
 - **Gymnasium**: [BipedalWalker-v3](https://gymnasium.farama.org/environments/box2d/bipedal_walker/)
 
